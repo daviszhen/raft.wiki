@@ -1,10 +1,18 @@
 结合[论文](https://raft.github.io/raft.pdf)，[LogCabin项目](https://github.com/logcabin/logcabin)和[braft项目](https://github.com/baidu/braft)等，整理出的逻辑。
 目前还没有实现为代码。
 
-# JointConsensus Configuration状态转换
+Table of Contents
+- JointConsensus Configuration状态转换
+- leader配置修改逻辑
+- Follower配置修改逻辑
+- Peer的CatchUp的逻辑(来自logCabin代码)
+- Candidate在Cold,new下处理RequestVote RPC的逻辑
+- Candidate在Cold,new下确认获得majority投票的逻辑
+
+## JointConsensus Configuration状态转换
 ![Configuration States](https://github.com/daviszhen/raft/blob/master/raft-jointconsensus-configuration-states.png)
 
-# leader配置修改逻辑：
+## leader配置修改逻辑：
 	//不是leader，不使能configuration修改
 	If State.role != Leader :
 		返回;
@@ -71,7 +79,7 @@
 		变到Follower;
 		返回;
 
-# Follower配置修改逻辑：
+## Follower配置修改逻辑：
 	 
 	//补充道AE RPC的处理逻辑中
 	If RPC request is AppendEntries RPC:
@@ -80,7 +88,7 @@
 		If State.log[some index]中是Configuration:
 			使configuration生效;
 
-# Peer的CatchUp的逻辑(来自logCabin代码):
+## Peer的CatchUp的逻辑(来自logCabin代码):
 	(Raft book 4.2.1 Catching up new servers?)
 
 Leader:
@@ -97,7 +105,7 @@ Leader:
 				peer.thisCatchUpIterationStart = now();
 				peer.thisCatchUpIterationGoalId = State.log.lastIndex;
 
-# Candidate在Cold,new下处理RequestVote RPC的逻辑：
+## Candidate在Cold,new下处理RequestVote RPC的逻辑：
 	
 	If RPC response is RequestVote RPC:
 		
@@ -110,7 +118,7 @@ Leader:
 				Else if RPC.peer in Cnew:
 					State.currentConfiguration.Cnew.投票数++;
 
-# Candidate在Cold,new下确认获得majority投票的逻辑:
+## Candidate在Cold,new下确认获得majority投票的逻辑:
 	
 	If State.currentConfiguration.state == Transitional:
 		If State.currentConfiguration.Cold.投票数 并且 State.currentConfiguration.Cnew.投票数:
