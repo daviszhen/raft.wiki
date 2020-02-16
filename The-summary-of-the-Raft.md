@@ -17,6 +17,13 @@ The original paper, “**In Search of an Understandable Consensus Algorithm(Exte
 
 [MIT 6.824 lectures, FAQ and lab](https://pdos.csail.mit.edu/6.824/schedule.html) introductions about the Raft. In a macro view, these texts provide you more details about the Raft.
 
+My Reviews about the Raft:
+* [The procedure of the Leader in Raft](https://github.com/daviszhen/raft/wiki/The-procedure-of-the-Leader-in-Raft)
+* [The procedure of the Follower in Raft](https://github.com/daviszhen/raft/wiki/The-procedure-of-the-Follower-in-Raft)
+* [The procedure of the Candidate in Raft](https://github.com/daviszhen/raft/wiki/The-procedure-of-the-Candidate-in-Raft)
+* [Cluster Membership changes JointConsensus Algorithm](https://github.com/daviszhen/raft/wiki/Cluster-Membership-changes---JointConsensus-Algorithm)
+* [Cluster Membership changes Single Server Change Algorithm](https://github.com/daviszhen/raft/wiki/Cluster-Membership-changes-Single-Server-Change-Algorithm)
+
 # Short Recap
 With the help of 2N+1 servers, the Raft can tolerate the N failures among them. Servers in the Raft only have one role of Follower, Candidate, and Leader. At any time, there is only one or none leader in it which is the **Election Safty Property**. The leader should get the votes from the majority and serves clients in its term.
 
